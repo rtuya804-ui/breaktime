@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Break Time Schedule</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #6C5CE7 0%, #A29BFE 100%);
+            --glass-bg: rgba(255, 255, 255, 0.88);
+            --text-main: #2D3436;
+            --accent-color: #6C5CE7;
+            --shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            background: #F8F9FD;
+            background-image: radial-gradient(#CED6E0 1px, transparent 1px);
+            background-size: 24px 24px;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .main-container {
+            position: relative;
+            width: 1000px;
+            height: 750px;
+        }
+
+        /* Төв дугуй */
+        .center-node {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 260px;
+            height: 260px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(108, 92, 231, 0.35);
+            z-index: 10;
+        }
+
+        .center-node h1 {
+            margin: 0;
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        /* Холбоос шугам */
+        .svg-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0; left: 0;
+            pointer-events: none;
+        }
+
+        .line {
+            fill: none;
+            stroke: #B2BEC3;
+            stroke-width: 1.5;
+            stroke-dasharray: 6;
+            animation: flow 30s linear infinite;
+        }
+
+        @keyframes flow {
+            to { stroke-dashoffset: -1000; }
+        }
+
+        /* Card */
+        .schedule-card {
+            position: absolute;
+            width: 220px;
+            padding: 26px 24px;
+            background: var(--glass-bg);
+            border-radius: 26px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(12px);
+            text-align: center;
+            transition: 0.35s ease;
+        }
+
+        .schedule-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 55px rgba(0,0,0,0.15);
+        }
+
+        /* 🔥 ТОД ЦАГ + ICON */
+        .time-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #FF7675, #E84393);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 26px rgba(232, 67, 147, 0.45);
+            margin-bottom: 18px;
+        }
+
+        .time-icon {
+            font-size: 24px;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0%   { transform: scale(1); }
+            50%  { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .names {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.6;
+            color: var(--text-main);
+        }
+
+        /* Байршлууд */
+        .pos-1 { top: 10%; left: 15%; }
+        .pos-2 { top: 10%; right: 15%; }
+        .pos-3 { top: 50%; right: 4%; transform: translateY(-50%); }
+        .pos-4 { bottom: 10%; right: 15%; }
+        .pos-5 { bottom: 10%; left: 15%; }
+
+        .decoration {
+            position: absolute;
+            font-size: 64px;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <svg class="svg-lines" viewBox="0 0 1000 750">
+        <path class="line" d="M 500,375 C 400,375 350,220 250,200" />
+        <path class="line" d="M 500,375 C 600,375 650,220 750,200" />
+        <path class="line" d="M 500,375 L 750,375" />
+        <path class="line" d="M 500,375 C 600,375 650,530 750,550" />
+        <path class="line" d="M 500,375 C 400,375 350,530 250,550" />
+    </svg>
+
+    <div class="center-node">
+        <h1>BREAK<br>TIME</h1>
+    </div>
+
+    <div class="schedule-card pos-1">
+        <div class="time-tag"><span class="time-icon">⏰</span>11:00 – 11:25</div>
+        <div class="names">Т.Тамир<br>Ө.Туяацэцэг</div>
+    </div>
+
+    <div class="schedule-card pos-2">
+        <div class="time-tag"><span class="time-icon">⏰</span>11:30 – 11:55</div>
+        <div class="names">О.Бат-Очир<br>Т.Нандин-Эрдэнэ</div>
+    </div>
+
+    <div class="schedule-card pos-3">
+        <div class="time-tag"><span class="time-icon">⏰</span>12:00 – 12:25</div>
+        <div class="names">Б.Батсувд<br>С.Батбаяр</div>
+    </div>
+
+    <div class="schedule-card pos-4">
+        <div class="time-tag"><span class="time-icon">⏰</span>12:30 – 12:55</div>
+        <div class="names">Б.Энхбат<br>О.Уянга</div>
+    </div>
+
+    <div class="schedule-card pos-5">
+        <div class="time-tag"><span class="time-icon">⏰</span>13:00 – 13:25</div>
+        <div class="names">Г.Түмэннаст<br>С.Цэрэнтогтох</div>
+    </div>
+
+    <div class="decoration" style="top:40px; right:80px;">📅</div>
+    <div class="decoration" style="bottom:60px; left:80px;">☕</div>
+
+</div>
+
+</body>
+</html>
